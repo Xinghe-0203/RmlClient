@@ -145,7 +145,7 @@ dotnet publish src\RmlClient.App\RmlClient.App.csproj -c Release -r win-x64 -p:P
 & "$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe" installer\RmlClient.iss
 ```
 
-产物 `dist\RmlClient-Setup-1.0.2.exe`（约 66 MB，`lzma2/max` 固实压缩；未压缩的 `publish\app` 约 219 MB）。
+产物 `dist\RmlClient-Setup-1.0.3.exe`（约 66 MB，`lzma2/max` 固实压缩；未压缩的 `publish\app` 约 219 MB）。
 
 安装行为：默认按用户安装到 `%LOCALAPPDATA%\Programs\Raft Mod Loader Client`，无需管理员；卸载时**默认保留** `%APPDATA%\RaftModLoader`（该目录与官方启动器共用，误删会丢全部 mod），可选清理。
 

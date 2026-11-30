@@ -516,6 +516,8 @@ public sealed partial class MarketPage : Page
 
         SetBusy(true, L("market.fetching"));
 
+        var refreshed = false;
+
         try
         {
             var status = new Progress<string>(s => StatusText.Text = s);
@@ -524,9 +526,7 @@ public sealed partial class MarketPage : Page
             BuildCategories();
             RebuildGrid();
             StatusText.Text = $"{count} mods · {DateTime.Now:MM-dd HH:mm}";
-
-            // 刷新完再补翻译：新抓到的 mod 可能还没译名。
-            await EnsureTitlesTranslatedAsync();
+            refreshed = true;
         }
         catch (Exception ex)
         {
@@ -540,7 +540,15 @@ public sealed partial class MarketPage : Page
         }
         finally
         {
+            // 先把遮罩撤掉：列表已经画出来了，翻译是锦上添花。
+            // 之前把翻译也包在 busy 里，几百个标题要译一两分钟，
+            // 用户对着灰屏会以为市场打不开。
             SetBusy(false);
+        }
+
+        if (refreshed)
+        {
+            await EnsureTitlesTranslatedAsync();
         }
     }
 
